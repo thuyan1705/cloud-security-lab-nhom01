@@ -1,77 +1,3 @@
-
-function decodeBase64Url(value) {
-    const base64 = value
-        .replace(/-/g, "+")
-        .replace(/_/g, "/");
-
-    const padded = base64.padEnd(
-        Math.ceil(base64.length / 4) * 4,
-        "="
-    );
-
-    return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
-}
-
-async function verifyJWT(token, secret) {
-    try {
-        const parts = token.split(".");
-
-        if (parts.length !== 3 || !secret) {
-            return null;
-        }
-
-        const [header, payload, signature] = parts;
-
-        const headerData = JSON.parse(
-            new TextDecoder().decode(decodeBase64Url(header))
-        );
-
-        if (headerData.alg !== "HS256") {
-            return null;
-        }
-
-        const key = await crypto.subtle.importKey(
-            "raw",
-            new TextEncoder().encode(secret),
-            { name: "HMAC", hash: "SHA-256" },
-            false,
-            ["verify"]
-        );
-
-        const valid = await crypto.subtle.verify(
-            "HMAC",
-            key,
-            decodeBase64Url(signature),
-            new TextEncoder().encode(`${header}.${payload}`)
-        );
-
-        if (!valid) {
-            return null;
-        }
-
-        const data = JSON.parse(
-            new TextDecoder().decode(decodeBase64Url(payload))
-        );
-
-        const now = Math.floor(Date.now() / 1000);
-
-        if (
-            !Number.isFinite(data.exp) ||
-            data.exp <= now ||
-            typeof data.username !== "string" ||
-            !data.username ||
-            data.provider !== "github"
-        ) {
-            return null;
-        }
-
-        return data;
-
-    } catch {
-        return null;
-    }
-}
-
 export async function onRequest(context) {
     const { request, env, next } = context;
 
@@ -82,15 +8,23 @@ export async function onRequest(context) {
         /(?:^|;\s*)cf_lab_session=([^;]*)/
     );
 
+    // Ham chuyen huong an toan
+    function redirectLogin(reason) {
+        return new Response(null, {
+            status: 302,
+            headers: {
+                "Location": new URL(
+                    `/login.html?reason=${reason}`,
+                    request.url
+                ).toString(),
+                "Cache-Control": "no-store"
+            }
+        });
+    }
+
     // 2. Chua dang nhap
     if (!match || !match[1]) {
-        return Response.redirect(
-            new URL(
-                "/login.html?reason=unauthenticated",
-                request.url
-            ).toString(),
-            302
-        );
+        return redirectLogin("unauthenticated");
     }
 
     // 3. Kiem tra chu ky va thoi han JWT
@@ -100,13 +34,7 @@ export async function onRequest(context) {
     );
 
     if (!session) {
-        return Response.redirect(
-            new URL(
-                "/login.html?reason=invalid_token",
-                request.url
-            ).toString(),
-            302
-        );
+        return redirectLogin("invalid_token");
     }
 
     // 4. Lay danh sach nguoi dung duoc cap quyen
@@ -131,6 +59,18 @@ export async function onRequest(context) {
         );
     }
 
-    // 6. Cho phep truy cap
-    return next();
+    // 6. Cho phep truy cap va ngan luu cache
+    const response = await next();
+
+    const secureResponse = new Response(
+        response.body,
+        response
+    );
+
+    secureResponse.headers.set(
+        "Cache-Control",
+        "no-store"
+    );
+
+    return secureResponse;
 }
