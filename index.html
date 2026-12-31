@@ -4,76 +4,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bài thực hành Lab 01 - An toàn điện toán đám mây">
-    <title>Cloud Security Lab 01</title>
+    <meta name="description" content="Bài thực hành An toàn điện toán đám mây - IAM và Zero Trust">
+    <title>Cloud Security Lab 02</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha384-9Z9AuAj0Xi0z7WFOSgjjow8EnNY9wPNp925TVLlAyWhvZPsf5Ks23Ex0mxIrWJzJ" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
 </head>
 <body>
 
     <header>
-        <h1>Cloud Security Lab 01 - 22204004</h1>
-        <p>An toàn điện toán đám mây</p>
+        <h1>Cloud Security Lab 02</h1>
+        <p>An toàn điện toán đám mây - IAM & Zero Trust</p>
     </header>
 
+    <nav>
+        <a href="/">Trang chủ</a>
+        <a href="/admin/">Khu vực nội bộ</a>
+    </nav>
+
     <main>
-        <section>
-            <h2>Kiểm tra tài nguyên bên ngoài</h2>
-            <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
-             alt="Logo Google"
-             width="200"
-             height="68">
-            <p>Thử nghiệm Google Font và hình ảnh bên ngoài.</p>
+        <section class="welcome">
+            <h2>Quản lý truy cập và Zero Trust</h2>
+            <p>
+                Website thực hành xác thực và phân quyền người dùng
+                thông qua GitHub OAuth và Cloudflare Pages Functions.
+            </p>
+
+            <a href="/admin/" class="btn">
+                Truy cập khu vực nội bộ
+            </a>
         </section>
+
         <section>
-            <h2>1. Thông tin thành viên nhóm</h2>
+            <h2>1. Thông tin sinh viên</h2>
             <table>
                 <tr>
-                    <th>STT</th>
                     <th>Họ và tên</th>
                     <th>MSSV</th>
                 </tr>
                 <tr>
-                    <td>1</td>
                     <td>Sơn Thúy An</td>
-                    <td>2220404</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Trần Thị B</td>
-                    <td>22000002</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Lê Văn C</td>
-                    <td>22000003</td>
+                    <td>22204004</td>
                 </tr>
             </table>
         </section>
 
         <section>
-            <h2>2. Các mô hình điện toán đám mây</h2>
+            <h2>2. Quản lý danh tính và truy cập (IAM)</h2>
             <ul>
-                <li><strong>IaaS:</strong> Cung cấp cơ sở hạ tầng.</li>
-                <li><strong>PaaS:</strong> Cung cấp nền tảng triển khai ứng dụng.</li>
-                <li><strong>SaaS:</strong> Cung cấp phần mềm qua Internet.</li>
+                <li><strong>Authentication:</strong> Xác thực danh tính người dùng.</li>
+                <li><strong>Authorization:</strong> Kiểm tra quyền truy cập.</li>
+                <li><strong>GitHub OAuth:</strong> Xác thực thông qua tài khoản GitHub.</li>
+                <li><strong>JWT:</strong> Quản lý phiên đăng nhập.</li>
             </ul>
         </section>
 
         <section>
-            <h2>3. An toàn website trên Cloud</h2>
+            <h2>3. Nguyên tắc Zero Trust</h2>
+            <p>Never Trust, Always Verify - Không tin tưởng mặc định, luôn xác minh.</p>
+            <ul>
+                <li>Kiểm tra danh tính người dùng.</li>
+                <li>Kiểm tra quyền trên mỗi yêu cầu truy cập.</li>
+                <li>Chỉ cấp quyền cần thiết.</li>
+                <li>Từ chối truy cập không hợp lệ.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. An toàn website trên Cloud</h2>
             <ul>
                 <li>HTTPS: Mã hóa dữ liệu trên đường truyền.</li>
                 <li>CDN: Tăng tốc độ truy cập website.</li>
                 <li>Security Headers: Tăng cường bảo mật website.</li>
-                <li>CI/CD: Tự động triển khai khi mã nguồn thay đổi.</li>
+                <li>CI/CD: Tự động triển khai mã nguồn.</li>
+                <li>SRI: Kiểm tra tính toàn vẹn của tài nguyên.</li>
             </ul>
+        </section>
+
+        <section>
+            <h2>5. Kiểm tra tài nguyên bên ngoài</h2>
+            <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+                 alt="Logo Google"
+                 width="200"
+                 height="68">
+            <p>Thử nghiệm Google Font và hình ảnh bên ngoài.</p>
         </section>
     </main>
 
     <footer>
-        <p>22204004_Son Thuy An</p>
+        <p>Sơn Thúy An - MSSV: 22204004</p>
+        <p>Lab 02 - An toàn điện toán đám mây</p>
     </footer>
 
 </body>
